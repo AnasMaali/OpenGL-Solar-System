@@ -1,0 +1,53 @@
+#define _CRT_SECURE_NO_WARNINGS 
+
+#include <GL/freeglut.h> 
+
+#include <cstdlib>
+#include <ctime>
+#include <cmath>
+#include <string>
+#include <vector>
+#include <algorithm>
+#include <iostream> 
+
+#include <IL/il.h>   
+#include <IL/ilu.h>  
+#include <IL/ilut.h> 
+
+#define PI 3.14159265358979323846f 
+#define NUM_STARS 1500
+#define NUM_ASTEROIDS 800
+
+static float timeSpeed = 5.0f;
+static float currentTime = 0.0f;
+
+static int hoveredPlanetIndex = -1;
+
+static float camDistance = 80.0f;
+static float camAngleX = 25.0f;
+static float camAngleY = -45.0f;
+
+static int focusTarget = -1;
+static float targetSmoothX = 0, targetSmoothY = 0, targetSmoothZ = 0;
+
+static bool isPlanetSelectedView = false;
+static float selectedViewCamDistance = 18.0f;
+static float selectedViewCamAngleY = 0.0f;
+static float selectedViewCamAngleX = 15.0f;
+
+static int lastMouseX = 0, lastMouseY = 0;
+static int mouseState = -1;
+static int selectedPlanetIndex = -1;
+
+static bool isPaused = false;
+static bool showOrbits = true;
+static bool showLabels = true;
+static bool showGrid = false;
+
+GLuint starsList;
+GLuint orbitsList;
+GLuint asteroidList;
+
+GLuint planetTextures[9];
+GLuint sunTexture;
+bool texturesLoaded = false;
